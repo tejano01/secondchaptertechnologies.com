@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Six Weeks and I Still Can't Sign a Binary — Second Chapter Technologies</title>
+<meta name="description" content="What happens to a solo iOS developer when an Apple Developer account conversion from Individual to Organization sits in a verification queue for six weeks — and what to do instead." />
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="../assets/favicon-180.png" />
+<meta property="og:title" content="Six Weeks and I Still Can't Sign a Binary" />
+<meta property="og:description" content="A finished app, an Apple Developer account stuck in conversion, and what I'd tell you to do instead." />
+<meta property="og:type" content="article" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --navy-deep: #071528;
+    --blue: #008CFF;
+    --blue-soft: #3AA6FF;
+    --silver: #B7C2CC;
+    --silver-dim: #8996A3;
+    --white: #FFFFFF;
+    --line: rgba(183, 194, 204, 0.14);
+    --card: rgba(255, 255, 255, 0.03);
+    --amber: #E0A33E;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--navy-deep);
+    color: var(--silver);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .brandmark { font-family: 'Sora', sans-serif; }
+  a { color: var(--blue-soft); text-decoration: none; transition: color .2s ease; }
+  a:hover { color: var(--white); }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+  /* Header — matches index.html */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(7, 21, 40, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .nav .brandmark { display: flex; align-items: center; gap: 12px; color: var(--white); font-weight: 600; font-size: 1.02rem; letter-spacing: .01em; }
+  .nav .brandmark img { height: 34px; width: auto; display: block; }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a { color: var(--silver); font-size: .93rem; font-weight: 500; }
+  .nav-links a:hover { color: var(--white); }
+  @media (max-width: 620px) { .nav-links { display: none; } }
+
+  /* Article masthead */
+  .masthead {
+    padding: 76px 0 44px;
+    background:
+      radial-gradient(1100px 460px at 50% -20%, rgba(0, 140, 255, 0.13), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+  }
+  .masthead .inner { max-width: 720px; }
+  .eyebrow {
+    font-family: 'Sora', sans-serif; font-size: .78rem; font-weight: 600;
+    letter-spacing: .24em; text-transform: uppercase; color: var(--blue);
+    margin-bottom: 18px;
+  }
+  .masthead h1 {
+    color: var(--white); font-weight: 700; font-size: clamp(1.95rem, 5vw, 3rem);
+    line-height: 1.1; letter-spacing: -.015em; margin-bottom: 20px;
+  }
+  .masthead .standfirst { font-size: 1.14rem; color: var(--silver); max-width: 620px; }
+  .byline {
+    margin-top: 26px; font-size: .88rem; color: var(--silver-dim);
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  }
+  .byline .dot { color: var(--line); }
+
+  /* Signature element: live status strip */
+  .status {
+    margin-top: 34px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--amber);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .82rem;
+    line-height: 1.9;
+    max-width: 620px;
+  }
+  .status .row { display: flex; justify-content: space-between; gap: 18px; }
+  .status .k { color: var(--silver-dim); letter-spacing: .02em; }
+  .status .v { color: var(--silver); text-align: right; }
+  .status .v.flag { color: var(--amber); }
+  .status .pip {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--amber); margin-right: 8px; vertical-align: middle;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) {
+    .status .pip { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Article body */
+  article { padding: 8px 0 72px; }
+  .prose { max-width: 720px; }
+  .prose > * + * { margin-top: 22px; }
+  .prose p { font-size: 1.06rem; }
+  .prose h2 {
+    font-family: 'Sora', sans-serif; color: var(--white); font-weight: 700;
+    font-size: clamp(1.35rem, 3vw, 1.7rem); letter-spacing: -.01em;
+    margin-top: 56px; padding-top: 34px; border-top: 1px solid var(--line);
+    line-height: 1.25;
+  }
+  .prose h3 {
+    color: var(--white); font-family: 'Sora', sans-serif; font-weight: 600;
+    font-size: 1.06rem; margin-top: 34px;
+  }
+  .prose strong { color: var(--white); font-weight: 600; }
+  .prose em { color: var(--silver); }
+
+  .callout {
+    background: linear-gradient(160deg, rgba(0,140,255,.07), var(--card));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+    font-size: 1.06rem;
+  }
+  .callout p + p { margin-top: 14px; }
+
+  .advice { list-style: none; margin-top: 32px; }
+  .advice li {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 0;
+    margin-top: 24px;
+  }
+  .advice li:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+  .advice .head {
+    display: block; font-family: 'Sora', sans-serif; font-weight: 600;
+    color: var(--white); font-size: 1.06rem; margin-bottom: 8px;
+  }
+  .advice p { font-size: 1.02rem; }
+
+  .endnote {
+    margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--line);
+    font-size: .96rem; color: var(--silver-dim);
+  }
+  .endnote a { font-weight: 500; }
+
+  /* Footer — matches index.html */
+  footer { padding: 40px 0; text-align: center; color: var(--silver-dim); font-size: .86rem; border-top: 1px solid var(--line); }
+  footer .brandmark { display: inline-flex; align-items: center; gap: 10px; color: var(--silver); font-family: 'Sora', sans-serif; font-weight: 600; margin-bottom: 12px; }
+  footer .brandmark img { height: 26px; }
+  footer .legal { margin-top: 6px; }
+  footer a { color: var(--silver-dim); }
+  footer a:hover { color: var(--silver); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brandmark" href="../index.html" style="color:var(--white);">
+      <img src="../assets/2ct-monogram.png" alt="Second Chapter Technologies monogram" />
+      <span>Second Chapter Technologies</span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html#what">What We Do</a>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="masthead">
+    <div class="wrap">
+      <div class="inner">
+        <p class="eyebrow">Notes from the Studio</p>
+        <h1>Six weeks and I still can't sign a binary.</h1>
+        <p class="standfirst">A finished app, an Apple Developer account stuck mid-conversion, and the order I should have done all of this in.</p>
+        <div class="byline">
+          <span>Michael Rivera</span>
+          <span class="dot">·</span>
+          <time datetime="2026-08-13">August 13, 2026</time>
+          <span class="dot">·</span>
+          <span>7 min read</span>
+        </div>
+
+        <div class="status" role="status" aria-label="Current account status">
+          <div class="row"><span class="k">account type</span><span class="v">Individual → Organization</span></div>
+          <div class="row"><span class="k">submitted</span><span class="v">July 2, 2026</span></div>
+          <div class="row"><span class="k">days elapsed</span><span class="v flag">42</span></div>
+          <div class="row"><span class="k">support contacts</span><span class="v">6</span></div>
+          <div class="row"><span class="k">status</span><span class="v flag"><span class="pip" aria-hidden="true"></span>pending</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <article>
+    <div class="wrap">
+      <div class="prose">
+        <p>I have an app that's finished. I can't ship it. Not because of a bug, not because of a rejection, not because I ran out of runway. Because a form is in a queue somewhere at Apple, and it has been there since July 2.</p>
+
+        <p>Here's the short version. I formed an LLC — Second Chapter Technologies — and did what you're supposed to do: I started converting my Apple Developer account from Individual to Organization so the apps would be published under the company instead of my personal name. Reasonable. Boring. The kind of administrative housekeeping that's supposed to be invisible.</p>
+
+        <p>Instead, my account went into a pending state and my ability to sign a binary went with it. Six weeks ago.</p>
+
+        <h2>What "pending" actually costs</h2>
+
+        <p>I want to be precise about this, because I think the word "pending" makes it sound smaller than it is.</p>
+
+        <p>While my account sits in conversion, I can't sign builds. Not for the App Store, not for TestFlight. The app I've been building doesn't go to testers. It doesn't go to review. It doesn't go to the three people I most want to hand it to. It just sits on my machine, finished, doing nothing.</p>
+
+        <p>I've contacted Apple about it five or six times now. Every response has been some version of <em>we're experiencing higher than normal volume.</em> No error to fix. No missing document to send. No estimate. Just backed up.</p>
+
+        <p>I'll be fair here: I don't think anyone at Apple is doing this on purpose, and the people answering my emails aren't the problem. Support agents can't manufacture a decision from a team they don't sit on. That's a resourcing choice made well above them.</p>
+
+        <div class="callout">
+          <p>But I'd ask you to hold two facts next to each other. Apple is one of the most valuable companies on earth. And a solo developer has been unable to sign a binary for six weeks because a verification queue is backed up.</p>
+          <p>Both of those are true right now. I don't know how to make them sit comfortably together.</p>
+        </div>
+
+        <h2>The part that actually keeps me up</h2>
+
+        <p>Everything above is annoying. This next part is why I'm writing it down.</p>
+
+        <p>The app is called Remember Project. It records your family's stories in their own voice — you ask a question, they answer, and the answer is kept. That's the whole thing.</p>
+
+        <p>I built it because I can't remember what my grandparents sounded like. I remember the house on Hortencia Street in Brownsville. I remember waking up to the sound of them in the kitchen. I could not tell you, today, what either of their voices actually sounded like. There's no recording. There was never going to be a recording, because nobody thinks to make one until the window has already closed.</p>
+
+        <p><strong>My parents are 82 and 76.</strong></p>
+
+        <p>That's the clock I'm actually running against. Not a launch date, not a quarter, not a competitive window. A real one, and one I don't get to negotiate with. Every week the account sits in that queue is a week I'm not putting the finished thing in front of my dad and asking him about his father.</p>
+
+        <p>I know how that sounds. It's a first-world problem wearing a heavy coat — nobody at Apple knows my parents' ages, and it isn't their job to. But it's the honest answer to "why are you so worked up about a support ticket." Because the support ticket is standing between a finished app and the two people it was built for, and I have no idea how long the ticket will stand there.</p>
+
+        <p>Today I got frustrated enough to send Apple a genuinely strange request: <strong>can I cancel the conversion, revert to my individual account, ship, and convert later?</strong></p>
+
+        <p>I don't have an answer yet. But I want to be clear about what that email represents. I would rather undo six weeks of process and publish under my own legal name than keep waiting for permission to sign my own code. That's not a strategy. That's what running out of patience looks like when you write it professionally.</p>
+
+        <h2>What I'd tell you to do instead</h2>
+
+        <p>If you're an indie developer thinking about incorporating, here's what I've got.</p>
+
+        <ul class="advice">
+          <li>
+            <span class="head">Ship first. Convert later.</span>
+            <p>This is the one that matters. Publishing under your individual account and moving to an organization afterward has real friction — the transfer isn't free of paperwork either — but it's friction you experience <em>while your app is live and in front of users.</em> Converting first means the friction happens while you're frozen. Same paperwork, radically different cost. I did it in the wrong order and I'm paying for it in the only currency that isn't recoverable.</p>
+          </li>
+          <li>
+            <span class="head">If you must convert, do it during a dead period.</span>
+            <p>Not while a build is close. Not while you're in review cycles. Not while you have anything you might plausibly want to ship in the next two months. Treat the conversion as a hard freeze on your ability to ship, of unknown duration, and schedule it like one.</p>
+          </li>
+          <li>
+            <span class="head">Assume no timeline and plan accordingly.</span>
+            <p>I went in assuming this was a two-week formality. Nothing Apple published told me otherwise, and nothing they've said since has corrected it. Build your plan around "indefinite" and you'll never be wrong.</p>
+          </li>
+          <li>
+            <span class="head">Keep asking anyway.</span>
+            <p>I don't think my five or six emails moved anything. I also don't think silence would have. It costs you very little to stay in the queue politely and visibly.</p>
+          </li>
+          <li>
+            <span class="head">Separate what's blocked from what isn't.</span>
+            <p>Six weeks of not being able to sign a binary is six weeks I could have spent doing nothing, or six weeks of accessibility work, legal review, and writing. I did some of both. The days I chose the second felt considerably better.</p>
+          </li>
+        </ul>
+
+        <h2>Where this stands</h2>
+
+        <p>Remember Project is done and waiting. My account is still pending. I've asked Apple to let me go backwards so I can go forwards, and I'm waiting on that too.</p>
+
+        <p>If you're at the same point in this process and wondering whether to convert now or ship now — ship now. That's the whole post. The rest of it is me explaining what it costs to learn that the other way.</p>
+
+        <p>I'll update this when something changes. Assuming something changes.</p>
+
+        <div class="endnote">
+          <p>Remember Project is a private family voice-archiving app built by Second Chapter Technologies. There's a companion piece to this one on the Remember Project site, about the clock underneath all of it: <a href="https://rememberproject.app/blog/i-dont-know-how-much-time-i-have.html">I don't know how much time I have</a>.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brandmark" href="../index.html">
+      <img src="../assets/2ct-monogram.png" alt="" />
+      <span>Second Chapter Technologies</span>
+    </a>
+    <div>Ideas Made Real</div>
+    <div class="legal">&copy; 2026 Second Chapter Technologies LLC. All rights reserved. · Texas, USA</div>
+  </div>
+</footer>
+
+</body>
+</html>

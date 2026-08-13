@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Notes from the Studio — Second Chapter Technologies</title>
+<meta name="description" content="Field notes from a one-person software studio in Texas. Shipping, stalling, and what gets learned in between." />
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="../assets/favicon-180.png" />
+<meta property="og:title" content="Notes from the Studio — Second Chapter Technologies" />
+<meta property="og:description" content="Field notes from a one-person software studio in Texas." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://secondchaptertechnologies.com/blog/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --navy-deep: #071528;
+    --blue: #008CFF;
+    --blue-soft: #3AA6FF;
+    --silver: #B7C2CC;
+    --silver-dim: #8996A3;
+    --white: #FFFFFF;
+    --line: rgba(183, 194, 204, 0.14);
+    --card: rgba(255, 255, 255, 0.03);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--navy-deep);
+    color: var(--silver);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  h1, h2, h3, .brandmark { font-family: 'Sora', sans-serif; }
+  a { color: var(--blue-soft); text-decoration: none; transition: color .2s ease; }
+  a:hover { color: var(--white); }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(7, 21, 40, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .nav .brandmark {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--white); font-weight: 600; font-size: 1.02rem; letter-spacing: .01em;
+  }
+  .nav .brandmark:hover { color: var(--white); }
+  .nav .brandmark img { height: 34px; width: auto; display: block; }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a { color: var(--silver); font-size: .93rem; font-weight: 500; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a.current { color: var(--blue-soft); }
+  @media (max-width: 700px) {
+    .nav .brandmark span { display: none; }
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: .88rem; }
+  }
+
+  /* Page head */
+  .page-head {
+    padding: 78px 0 56px;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(1100px 440px at 50% -20%, rgba(0, 140, 255, 0.13), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+  }
+  .page-head .eyebrow {
+    font-family: 'Sora', sans-serif; font-size: .78rem; font-weight: 600;
+    letter-spacing: .24em; text-transform: uppercase; color: var(--blue);
+    margin-bottom: 16px;
+  }
+  .page-head h1 {
+    color: var(--white); font-weight: 700;
+    font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.1;
+    letter-spacing: -.015em; margin-bottom: 18px;
+  }
+  .page-head p.lede { max-width: 600px; font-size: 1.1rem; color: var(--silver); }
+
+  /* Post list */
+  main { flex: 1; }
+  .posts { padding: 56px 0 90px; }
+  .post-list { display: flex; flex-direction: column; gap: 18px; }
+
+  .post-card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 30px 32px;
+    color: var(--silver);
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+  }
+  .post-card:hover {
+    border-color: rgba(0, 140, 255, .42);
+    background: rgba(0, 140, 255, .04);
+    transform: translateY(-2px);
+    color: var(--silver);
+  }
+  .post-card:hover h2 { color: var(--blue-soft); }
+  .post-card:hover .arrow { transform: translateX(4px); color: var(--blue-soft); }
+
+  .post-meta {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .tag {
+    display: inline-block;
+    font-family: 'Sora', sans-serif;
+    font-size: .68rem; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--blue-soft);
+    border: 1px solid rgba(0, 140, 255, .32);
+    border-radius: 100px;
+    padding: 4px 12px;
+  }
+  .post-date { font-size: .84rem; color: var(--silver-dim); }
+
+  .post-card h2 {
+    font-family: 'Sora', sans-serif;
+    color: var(--white); font-weight: 700;
+    font-size: clamp(1.22rem, 2.6vw, 1.55rem);
+    line-height: 1.25; letter-spacing: -.01em;
+    margin-bottom: 12px;
+    transition: color .2s ease;
+  }
+  .post-card p.excerpt {
+    font-size: 1rem; color: var(--silver);
+    max-width: 660px; margin-bottom: 18px;
+  }
+  .post-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    font-size: .85rem; color: var(--silver-dim);
+  }
+  .arrow {
+    display: inline-block; color: var(--silver-dim);
+    font-size: 1.1rem; transition: transform .18s ease, color .2s ease;
+  }
+
+  @media (max-width: 620px) {
+    .post-card { padding: 24px 22px; }
+    .page-head { padding: 60px 0 44px; }
+    .posts { padding: 40px 0 70px; }
+  }
+
+  /* Empty-state helper — delete once several posts exist */
+  .more-soon {
+    margin-top: 30px; padding: 22px 24px;
+    border: 1px dashed var(--line); border-radius: 14px;
+    font-size: .94rem; color: var(--silver-dim); text-align: center;
+  }
+
+  /* Footer */
+  footer {
+    padding: 40px 0; text-align: center;
+    color: var(--silver-dim); font-size: .86rem;
+    border-top: 1px solid var(--line);
+  }
+  footer .brandmark {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--silver); font-family: 'Sora', sans-serif; font-weight: 600;
+    margin-bottom: 12px;
+  }
+  footer .brandmark:hover { color: var(--white); }
+  footer .brandmark img { height: 26px; }
+  footer .legal { margin-top: 6px; }
+  footer a { color: var(--silver-dim); }
+  footer a:hover { color: var(--silver); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .post-card, .arrow { transition: none; }
+    .post-card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brandmark" href="../index.html">
+      <img src="../assets/2ct-monogram.png" alt="Second Chapter Technologies monogram" />
+      <span>Second Chapter Technologies</span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#about">About</a>
+      <a href="./" class="current" aria-current="page">Blog</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Notes from the Studio</p>
+      <h1>What building this actually looks like.</h1>
+      <p class="lede">Field notes from a one-person software studio in Texas — the shipping, the stalling, and what gets learned in between.</p>
+    </div>
+  </div>
+
+  <section class="posts">
+    <div class="wrap">
+      <div class="post-list">
+
+        <!-- NEWEST POST FIRST. Copy this block for each new post. -->
+        <a class="post-card" href="six-weeks-unable-to-sign.html">
+          <div class="post-meta">
+            <span class="tag">Founder Notes</span>
+            <span class="post-date">August 13, 2026</span>
+          </div>
+          <h2>Six weeks and I still can't sign a binary</h2>
+          <p class="excerpt">A finished app, an Apple Developer account stuck mid-conversion from Individual to Organization, and the order I should have done all of this in.</p>
+          <div class="post-foot">
+            <span>7 min read</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Delete this block once there are three or four posts -->
+      <div class="more-soon">More notes as they're written.</div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brandmark" href="../index.html">
+      <img src="../assets/2ct-monogram.png" alt="" />
+      <span>Second Chapter Technologies</span>
+    </a>
+    <div>Ideas Made Real</div>
+    <div class="legal">&copy; 2026 Second Chapter Technologies LLC. All rights reserved. · Texas, USA</div>
+  </div>
+</footer>
+
+</body>
+</html>

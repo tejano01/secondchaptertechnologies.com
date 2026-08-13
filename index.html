@@ -49,7 +49,20 @@
   .nav-links { display: flex; gap: 30px; }
   .nav-links a { color: var(--silver); font-size: .93rem; font-weight: 500; }
   .nav-links a:hover { color: var(--white); }
-  @media (max-width: 620px) { .nav-links { display: none; } }
+  .nav-links a.nav-blog { color: var(--blue-soft); }
+  .nav-links a.nav-blog:hover { color: var(--white); }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+  @media (max-width: 760px) {
+    .nav .brandmark span { display: none; }
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: .88rem; }
+    .nav-links a.nav-what { display: none; }
+  }
+  @media (max-width: 460px) {
+    .nav-links { gap: 15px; }
+    .nav-links a { font-size: .82rem; }
+    .nav-links a.nav-about { display: none; }
+  }
 
   /* Hero */
   .hero {
@@ -131,6 +144,42 @@
   .factcard dt { color: var(--silver-dim); font-weight: 500; }
   .factcard dd { color: var(--white); }
 
+  /* Notes from the Studio */
+  .notes-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .notes-head .all-notes { font-family: 'Sora', sans-serif; font-weight: 600; font-size: .92rem; white-space: nowrap; }
+  .note-list { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+  .note-card {
+    display: block; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 28px 30px; color: var(--silver);
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+  }
+  .note-card:hover {
+    border-color: rgba(0,140,255,.42); background: rgba(0,140,255,.04);
+    transform: translateY(-2px); color: var(--silver);
+  }
+  .note-card:hover h3 { color: var(--blue-soft); }
+  .note-card:hover .arrow { transform: translateX(4px); color: var(--blue-soft); }
+  .note-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+  .note-meta .pill {
+    font-family: 'Sora', sans-serif; font-size: .68rem; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--blue-soft);
+    border: 1px solid rgba(0,140,255,.32); border-radius: 100px; padding: 4px 12px;
+  }
+  .note-meta .date { font-size: .84rem; color: var(--silver-dim); }
+  .note-card h3 {
+    color: var(--white); font-size: clamp(1.18rem, 2.4vw, 1.42rem); font-weight: 700;
+    line-height: 1.28; letter-spacing: -.01em; margin-bottom: 10px; transition: color .2s ease;
+  }
+  .note-card p { font-size: .99rem; color: var(--silver); max-width: 660px; margin-bottom: 16px; }
+  .note-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: .85rem; color: var(--silver-dim); }
+  .arrow { display: inline-block; color: var(--silver-dim); font-size: 1.05rem; transition: transform .18s ease, color .2s ease; }
+  @media (max-width: 620px) { .note-card { padding: 24px 22px; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .note-card, .arrow, .btn { transition: none; }
+    .note-card:hover { transform: none; }
+  }
+
   /* Contact */
   .contact { text-align: center; }
   .contact h2 { margin-bottom: 14px; }
@@ -157,9 +206,10 @@
       <span>Second Chapter Technologies</span>
     </div>
     <nav class="nav-links">
-      <a href="#what">What We Do</a>
+      <a href="#what" class="nav-what">What We Do</a>
       <a href="#products">Products</a>
-      <a href="#about">About</a>
+      <a href="#about" class="nav-about">About</a>
+      <a href="blog/" class="nav-blog">Blog</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -236,6 +286,35 @@
     </div>
   </section>
 
+  <section id="notes">
+    <div class="wrap">
+      <div class="notes-head">
+        <div>
+          <p class="section-eyebrow">Notes from the Studio</p>
+          <h2>What building this actually looks like.</h2>
+        </div>
+        <a class="all-notes" href="blog/">All notes →</a>
+      </div>
+      <p class="lead">Field notes from a one-person studio — the shipping, the stalling, and what gets learned in between.</p>
+
+      <div class="note-list">
+        <!-- NEWEST POST FIRST. Keep only the two or three most recent here; the full list lives in /blog/. -->
+        <a class="note-card" href="blog/six-weeks-unable-to-sign.html">
+          <div class="note-meta">
+            <span class="pill">Founder Notes</span>
+            <span class="date">August 13, 2026</span>
+          </div>
+          <h3>Six weeks and I still can't sign a binary</h3>
+          <p>A finished app, an Apple Developer account stuck mid-conversion from Individual to Organization, and the order I should have done all of this in.</p>
+          <div class="note-foot">
+            <span>7 min read</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" class="contact" style="border-bottom:none;">
     <div class="wrap">
       <p class="section-eyebrow" style="text-align:center;">Contact</p>
@@ -253,6 +332,7 @@
       <span>Second Chapter Technologies</span>
     </div>
     <div>Ideas Made Real</div>
+    <div style="margin-top:10px;"><a href="blog/">Notes from the Studio</a> · <a href="mailto:hello@secondchaptertechnologies.com">hello@secondchaptertechnologies.com</a></div>
     <div class="legal">&copy; 2026 Second Chapter Technologies LLC. All rights reserved. · Texas, USA</div>
   </div>
 </footer>
