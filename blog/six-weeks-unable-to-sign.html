@@ -25,6 +25,7 @@
     --line: rgba(183, 194, 204, 0.14);
     --card: rgba(255, 255, 255, 0.03);
     --amber: #E0A33E;
+    --green: #48B27E;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -85,7 +86,7 @@
     margin-top: 34px;
     background: var(--card);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--amber);
+    border-left: 3px solid var(--green);
     border-radius: 10px;
     padding: 16px 20px;
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -97,6 +98,24 @@
   .status .k { color: var(--silver-dim); letter-spacing: .02em; }
   .status .v { color: var(--silver); text-align: right; }
   .status .v.flag { color: var(--amber); }
+  .status .v.ok { color: var(--green); }
+  .status .pip.done { background: var(--green); animation: none; }
+
+  .update-banner {
+    max-width: 720px;
+    background: rgba(72, 178, 126, 0.07);
+    border: 1px solid rgba(72, 178, 126, 0.28);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 40px;
+  }
+  .update-banner .tag {
+    font-family: 'Sora', sans-serif; font-size: .7rem; font-weight: 600;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--green);
+    display: block; margin-bottom: 10px;
+  }
+  .update-banner p { font-size: 1rem; color: var(--silver); }
+  .update-banner p + p { margin-top: 12px; }
   .status .pip {
     display: inline-block; width: 7px; height: 7px; border-radius: 50%;
     background: var(--amber); margin-right: 8px; vertical-align: middle;
@@ -200,7 +219,8 @@
           <div class="row"><span class="k">submitted</span><span class="v">July 2, 2026</span></div>
           <div class="row"><span class="k">days elapsed</span><span class="v flag">42</span></div>
           <div class="row"><span class="k">support contacts</span><span class="v">6</span></div>
-          <div class="row"><span class="k">status</span><span class="v flag"><span class="pip" aria-hidden="true"></span>pending</span></div>
+          <div class="row"><span class="k">resolved</span><span class="v ok">August 13, 2026</span></div>
+          <div class="row"><span class="k">status</span><span class="v ok"><span class="pip done" aria-hidden="true"></span>accepted</span></div>
         </div>
       </div>
     </div>
@@ -209,6 +229,11 @@
   <article>
     <div class="wrap">
       <div class="prose">
+        <div class="update-banner">
+          <span class="tag">Update · August 13, 2026</span>
+          <p>It cleared. Forty-two days after I submitted it, and a few hours after I asked Apple whether I could cancel the whole thing and go back to an individual account, the enrollment was accepted. No explanation for the delay. No explanation for the timing.</p>
+          <p>I'm leaving the rest of this post as I wrote it this morning, because the advice at the bottom is the part that mattered and it hasn't changed.</p>
+        </div>
         <p>I have an app that's finished. I can't ship it. Not because of a bug, not because of a rejection, not because I ran out of runway. Because a form is in a queue somewhere at Apple, and it has been there since July 2.</p>
 
         <p>Here's the short version. I formed an LLC — Second Chapter Technologies — and did what you're supposed to do: I started converting my Apple Developer account from Individual to Organization so the apps would be published under the company instead of my personal name. Reasonable. Boring. The kind of administrative housekeeping that's supposed to be invisible.</p>
@@ -277,11 +302,11 @@
 
         <h2>Where this stands</h2>
 
-        <p>Remember Project is done and waiting. My account is still pending. I've asked Apple to let me go backwards so I can go forwards, and I'm waiting on that too.</p>
+        <p>As of this afternoon: accepted. Six weeks to the day, near enough, and it landed within hours of me asking to undo the whole thing. I don't think those two events are related. I have no way of knowing, which is sort of the point — I never got a reason for the delay and I didn't get one for the resolution either.</p>
 
-        <p>If you're at the same point in this process and wondering whether to convert now or ship now — ship now. That's the whole post. The rest of it is me explaining what it costs to learn that the other way.</p>
+        <p>What I'd want you to take from this isn't "it works out eventually." It's that I had no information the entire time, and no way to plan around a process with no published timeline and no status beyond <em>pending</em>. Six weeks was the number this time. It could as easily have been two, or twelve. Nothing I did moved it.</p>
 
-        <p>I'll update this when something changes. Assuming something changes.</p>
+        <p>So the advice stands, and if anything the ending sharpens it. If you're weighing convert-now against ship-now: ship now. The paperwork will still be there afterward, and you'll be doing it with a live app instead of a frozen one.</p>
 
         <div class="endnote">
           <p>Remember Project is a private family voice-archiving app built by Second Chapter Technologies. There's a companion piece to this one on the Remember Project site, about the clock underneath all of it: <a href="https://rememberproject.app/blog/i-dont-know-how-much-time-i-have.html">I don't know how much time I have</a>.</p>
